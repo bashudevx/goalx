@@ -1,0 +1,217 @@
+/* 1. Brand colours */
+:root {
+  --black: #000000;
+  --card: #181818;
+  --white: #ffffff;
+  --grey: #b3b3b3;
+  --yellow: #facc15;
+  --border: #303030;
+}
+
+/* 2. Basics */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--black);
+  color: var(--grey);
+  font-family: "Inter", sans-serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  color: var(--white);
+  font-family: "Poppins", sans-serif;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+h1 { font-size: clamp(3rem, 8vw, 5rem); }
+h2 { font-size: 2rem; }
+p  { margin-bottom: 16px; }
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--white);
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+a:hover { color: var(--yellow); }
+
+/* 3. Header */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px 5%;
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+/* 4. Buttons */
+.button {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin: 4px 8px 4px 0;
+}
+
+.button:hover {
+  color: var(--black);
+  transform: translateY(-2px);
+}
+
+/* 5. Sections */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px 5%;
+  border-bottom: 1px solid var(--border);
+}
+
+/* 6. Hero */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px;
+}
+
+.hero div { flex: 1 1 300px; }
+
+.hero img {
+  flex: 1 1 400px;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 75% center;
+  mask-image: radial-gradient(closest-side, black 75%, transparent 100%);
+}
+
+/* 7. Course cards */
+.card {
+  display: inline-block;
+  vertical-align: top;
+  width: min(100%, 340px);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 0 20px 20px 0;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+/* 8. Contact links */
+section > a:not(.button) {
+  display: inline-block;
+  margin-right: 24px;
+  text-decoration: underline;
+}
+
+/* 9. Footer */
+footer {
+  text-align: center;
+  padding: 40px 5%;
+}
+
+footer nav {
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+footer > a { margin: 0 10px; }
+
+/* 10. Small fixes */
+.site-header img,
+footer img { width: 90px; }
+
+section > img {
+  display: block;
+  margin-bottom: 16px;
+  mask-image: radial-gradient(closest-side, black 75%, transparent 100%);
+}
+
+/* 11. Mobile menu */
+.menu-button {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+@media (max-width: 800px) {
+  .menu-button { display: block; }
+
+  .menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 0;
+  }
+
+  .menu.open { display: flex; }
+}
+
+/* 12. Courses page */
+ul {
+  padding-left: 20px;
+  margin-bottom: 24px;
+}
+
+.course > img {
+  max-width: min(100%, 360px);
+  border-radius: 12px;
+  mask-image: none;
+}
+
+/* 13. Resources */
+.chapter-link {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.chapter-link:hover { border-color: var(--yellow); }
+
+iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  margin-bottom: 24px;
+}
+
+/* 14. Very small phones */
+@media (max-width: 800px) {
+  .card { margin-right: 0; }
+}
